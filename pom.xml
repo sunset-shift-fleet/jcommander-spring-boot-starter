@@ -19,9 +19,8 @@
     <java.version>17</java.version>
     <scm.repository>jcommander-spring-boot-starter</scm.repository>
     <jcommander.version>1.78</jcommander.version>
-    <!-- Spring 5.2.7 (from Spring Boot 2.3.1) cannot read Java 17 class files (major version 61);
-         5.3.10 is the Spring Framework of Spring Boot 2.5.5, the first Boot release supporting Java 17 -->
-    <spring-framework.version>5.3.10</spring-framework.version>
+    <!-- Spring Framework 5.2.x ASM cannot read class file version 61 (Java 17) -->
+    <spring-framework.version>5.3.11</spring-framework.version>
   </properties>
 
   <dependencies>
