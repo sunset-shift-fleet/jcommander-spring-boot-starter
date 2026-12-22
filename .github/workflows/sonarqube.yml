@@ -42,10 +42,10 @@ jobs:
               -Dsonar.projectKey=prashant-thakur77_${{ github.repository_owner }}_${{ github.event.repository.name }} \
               2>&1 | tee "$RUNNER_TEMP/scan.log"
           }
-          # A download that failed is tried again twice; any other failure is final at once.
+          # A failed download, or a service that answers 429 or 5xx, is tried again twice; anything else is final.
           for wait in 20 90 0; do
             if [ "$wait" = 90 ]; then scan && exit 0; else scan -s "$RUNNER_TEMP/copy.xml" && exit 0; fi
-            grep -qE 'Could not transfer artifact|Too Many Requests|status code: 5[0-9][0-9]' "$RUNNER_TEMP/scan.log" || exit 1
+            grep -qE 'Could not transfer artifact|Too Many Requests|(status|HTTP) code:? (429|5[0-9][0-9])' "$RUNNER_TEMP/scan.log" || exit 1
             [ "$wait" = 0 ] || sleep "$wait"
           done
           exit 1
